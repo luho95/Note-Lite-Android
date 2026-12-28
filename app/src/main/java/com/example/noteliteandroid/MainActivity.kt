@@ -1,47 +1,38 @@
 package com.example.noteliteandroid
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.LifecycleEventObserver
+import com.example.noteliteandroid.ui.EditorScreen
 import com.example.noteliteandroid.ui.theme.NoteLiteAndroidTheme
 
 class MainActivity : ComponentActivity() {
+    init {
+        lifecycle.addObserver(LifecycleEventObserver { _, event ->
+            Log.d(TAG, "$event  activity=${hashCode()}")
+        })
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Log.d(TAG, "restored=${savedInstanceState != null}")
         enableEdgeToEdge()
         setContent {
             NoteLiteAndroidTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                Surface(modifier = Modifier.fillMaxSize()) {
+                    EditorScreen()
                 }
             }
         }
     }
-}
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    NoteLiteAndroidTheme {
-        Greeting("Android")
+    private companion object {
+        const val TAG = "Lifecycle"
     }
 }
